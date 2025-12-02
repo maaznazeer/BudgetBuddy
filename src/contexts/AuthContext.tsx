@@ -32,15 +32,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 // This is important when user verifies email and comes back
                 await user.reload();
                 setUser(auth.currentUser);
+                
+                // If user is authenticated and on root path, redirect to dashboard
+                if (window.location.pathname === '/') {
+                    router.push('/dashboard');
+                }
             } else {
                 setUser(null);
+                
+                // If user is not authenticated and on protected route, redirect to landing
+                const protectedRoutes = ['/dashboard', '/salary', '/freelance', '/mutual-funds', '/expenses'];
+                const isProtectedRoute = protectedRoutes.some(route => window.location.pathname.startsWith(route));
+                
+                if (isProtectedRoute && !window.location.pathname.startsWith('/auth')) {
+                    router.push('/');
+                }
             }
             setLoading(false);
-
-            // Redirect to auth if not logged in and not on auth/landing pages
-            if (!user && !window.location.pathname.startsWith('/auth') && !window.location.pathname.startsWith('/landing')) {
-                router.push('/landing');
-            }
         });
 
         return () => unsubscribe();
@@ -48,7 +56,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const signOut = async () => {
         await firebaseSignOut(auth);
-        router.push('/auth');
+        router.push('/');
     };
 
     const resendVerification = async () => {

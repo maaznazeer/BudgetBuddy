@@ -92,7 +92,7 @@ export default function AuthPage() {
                 return;
             }
             
-            router.push("/");
+            router.push("/dashboard");
             toast.success("Logged in successfully!");
         } catch (error: any) {
             console.error(error);

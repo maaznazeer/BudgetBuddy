@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 
 const navItems = [
-    { name: 'Dashboard', href: '/', icon: LayoutDashboard },
+    { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
     { name: 'Salary', href: '/salary', icon: Briefcase },
     { name: 'Freelance', href: '/freelance', icon: DollarSign },
     { name: 'Mutual Funds', href: '/mutual-funds', icon: TrendingUp },
@@ -25,7 +25,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     const { user, signOut, resendVerification } = useAuth();
     const [isResending, setIsResending] = React.useState(false);
 
-    if (pathname.startsWith('/auth') || pathname.startsWith('/landing')) {
+    if (pathname.startsWith('/auth') || pathname === '/') {
         return <div className="min-h-screen bg-background">{children}</div>;
     }
 
